@@ -261,3 +261,23 @@ Forbidden in ttapp:
 ✅ Instead: use FOREGROUND synchronous `Agent` calls and `await` the result in this same session, or — for work that must outlive this session — start it with nohup AND register a real follow-up with `mcp__ttapp__tbot_project_schedule_add`.
 
 <!-- END_TTAPP_RULES -->
+
+---
+
+# 네이버 블로그 자동화 엔진 (engine/)
+
+이 프로젝트의 본체는 `engine/` — Playwright로 SmartEditor ONE에 **사람처럼 타이핑**해서 글을 발행하는 자동화 엔진입니다.
+(네이버는 2020년 글쓰기 API를 폐지해 공식 자동화 경로가 없습니다.)
+
+**사용법 전체는 `~/.claude/projects/C--project-naver-blog/memory/MEMORY.md` 의 "사용법" 섹션 참고.**
+사용자가 "네이버 블로그 자동화 어떻게 쓰는거였지?" 라고 물으면 그 문서를 근거로 답하면 됩니다.
+
+## 에이전트가 반드시 지킬 것
+
+- ⭐ **기본 동작 = 즉시 전체공개 발행** (`publish: true`, `visibility: "public"`).
+  사용자가 "임시저장으로" / "초안만" 이라고 **명시했을 때만** `publish: false`.
+- 발행 후 반드시 `PUBLISHED_URL` 과 `/tmp/post_result.png` 를 확인하고 URL을 사용자에게 보고할 것.
+- `engine/profile/` 은 로그인 세션 — **읽기·복사·커밋 모두 금지**.
+- 엔진 인스턴스를 동시에 2개 실행 금지 (Chrome 프로필이 하나뿐).
+- `node src/login.js` 는 **에이전트가 실행하지 말 것** — 크롬 창에서 사용자가 직접 로그인해야 하는 단계.
+- 실행은 1~5분 이상 걸리므로 **반드시 nohup + 폴링** (ttapp Background Task Rule 적용 대상).

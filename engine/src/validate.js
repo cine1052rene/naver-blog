@@ -40,3 +40,29 @@ export function validatePost(post) {
   if (e.length) throw new Error('포스팅 데이터 검증 실패:\n - ' + e.join('\n - '));
   return true;
 }
+
+// ────────────────────────────────────────────────
+// CLI 진입점: 브라우저를 띄우지 않고 JSON만 검사한다.
+//   node src/validate.js posts/글.json
+// (직접 실행했을 때만 동작 — import 시에는 아무 일도 하지 않는다)
+// ────────────────────────────────────────────────
+if (import.meta.url === `file://${process.argv[1]}` ||
+    import.meta.url === new URL(`file://${process.argv[1]}`).href) {
+  const file = process.argv[2];
+  if (!file) {
+    console.error('사용법: node src/validate.js <포스팅.json>');
+    process.exit(1);
+  }
+  const fs = await import('fs');
+  try {
+    const post = JSON.parse(fs.readFileSync(file, 'utf-8'));
+    validatePost(post);
+    console.log('✅ 검증 통과:', post.title);
+    console.log('   블록수:', (post.blocks || []).length,
+                '/ 모드:', post.publish === false ? '임시저장' : '발행',
+                '/ 공개범위:', post.visibility || 'public');
+  } catch (err) {
+    console.error('❌', err.message);
+    process.exit(1);
+  }
+}
