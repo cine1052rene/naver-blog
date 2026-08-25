@@ -1,0 +1,10 @@
+{
+  "title": "[테스트] 카테고리 지정 발행 검증",
+  "blocks": [
+    { "type": "text", "text": "이 글은 '만들어보기' 카테고리로 자동 발행되는지 확인하는 비공개 테스트 글입니다." }
+  ],
+  "tags": ["테스트"],
+  "publish": true,
+  "visibility": "private",
+  "category": "만들어보기"
+}

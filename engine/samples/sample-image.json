@@ -1,0 +1,14 @@
+{
+  "title": "[테스트] 이미지 첨부 렌더링 확인",
+  "blocks": [
+    { "type": "text", "text": "이미지 첨부 테스트입니다. 아래에 이미지가 들어갑니다." },
+    { "type": "image", "path": "assets/test1.png" },
+    { "type": "text", "text": "이미지 다음에 오는 문단입니다. 이미지 뒤에 텍스트가 제대로 이어지는지 확인합니다." },
+    { "type": "divider" },
+    { "type": "text", "text": "구분선 다음 문단이고, 마지막으로 이미지를 한 번 더 넣습니다." },
+    { "type": "image", "path": "assets/test1.png" },
+    { "type": "text", "text": "두 번째 이미지 다음 마무리 문단입니다. 이 글은 임시저장만 됩니다." }
+  ],
+  "tags": ["테스트", "이미지"],
+  "publish": false
+}

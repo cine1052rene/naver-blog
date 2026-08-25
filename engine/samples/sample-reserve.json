@@ -1,0 +1,11 @@
+{
+  "title": "[테스트] 예약 발행 검증",
+  "blocks": [
+    { "type": "text", "text": "이 글은 예약 발행 기능 검증용 비공개 테스트 글입니다. 지정된 시각에 자동 게시되면 성공입니다." }
+  ],
+  "tags": ["테스트"],
+  "publish": true,
+  "visibility": "private",
+  "category": "만들어보기",
+  "publishAt": "2026-07-12 02:30"
+}

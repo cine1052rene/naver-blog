@@ -1,1 +1,12 @@
-node_modules/\n.next/\ndist/\n.env\n.env.local\n*.log\n.DS_Store
+node_modules/
+.next/
+dist/
+.env
+.env.local
+*.log
+.DS_Store
+
+# 네이버 로그인 세션 (절대 커밋 금지)
+profile/
+engine/profile/
+engine/node_modules/
