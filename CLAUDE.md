@@ -269,7 +269,7 @@ Forbidden in ttapp:
 이 프로젝트의 본체는 `engine/` — Playwright로 SmartEditor ONE에 **사람처럼 타이핑**해서 글을 발행하는 자동화 엔진입니다.
 (네이버는 2020년 글쓰기 API를 폐지해 공식 자동화 경로가 없습니다.)
 
-**사용법 전체는 `~/.claude/projects/C--project-naver-blog/memory/MEMORY.md` 의 "사용법" 섹션 참고.**
+**사용법 전체는 `~/.claude/projects/C--project-naver-blog/memory/usage.md` 참고 (요약은 같은 폴더 MEMORY.md).**
 사용자가 "네이버 블로그 자동화 어떻게 쓰는거였지?" 라고 물으면 그 문서를 근거로 답하면 됩니다.
 
 ## 에이전트가 반드시 지킬 것
