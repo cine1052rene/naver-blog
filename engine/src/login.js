@@ -6,7 +6,8 @@
 // 실행: node src/login.js
 // 상태 로그: /tmp/naverblog_login.log
 
-import { launchBrowser } from './browser.js';
+import { launchBrowser, PROFILE_DIR } from './browser.js';
+import { join } from 'path';
 import fs from 'fs';
 
 const STATUS = '/tmp/naverblog_login.status';
@@ -44,6 +45,10 @@ if (ok) {
     await page.goto('https://blog.naver.com', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(1500);
   } catch {}
+  // 세션 쿠키(창 닫으면 사라짐)까지 파일로 보관 → browser.js가 다음 실행 때 복원
+  const keep = (await context.cookies()).filter((c) => /(^|.)naver.com$/.test(c.domain));
+  fs.writeFileSync(join(PROFILE_DIR, 'session-cookies.json'), JSON.stringify(keep));
+  console.log('쿠키 보관:', keep.length, '개 (NID_SES:', keep.some((c) => c.name === 'NID_SES'), ')');
   setStatus('LOGIN_OK');
   console.log('✅ 로그인 세션 저장 완료.');
 } else {

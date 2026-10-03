@@ -44,7 +44,34 @@ export async function openWriteEditor(page, blogId) {
     // 팝업 없음 (임시저장된 글이 없을 때)
   }
 
+  await dismissHelp(frame);
   return frame;
+}
+
+/**
+ * 에디터 오른쪽 "도움말" 패널이 상단 저장/발행 버튼을 가려 클릭이 막히는 경우가 있어 닫는다.
+ * (닫기 버튼 후보를 차례로 시도 → 안 되면 패널을 화면에서 숨김)
+ */
+export async function dismissHelp(frame) {
+  try {
+    const title = frame.locator('.se-help-title').first();
+    if (!(await title.isVisible({ timeout: 1500 }).catch(() => false))) return;
+    const cands = ['.se-help-panel-close-button', 'button.se-help-close', '[class*="help"] button[class*="close"]', '[class*="container__"] button[class*="close"]'];
+    for (const sel of cands) {
+      const b = frame.locator(sel).first();
+      if (await b.isVisible({ timeout: 500 }).catch(() => false)) {
+        await b.click().catch(() => {});
+        await sleep(800);
+        if (!(await title.isVisible().catch(() => false))) return;
+      }
+    }
+    await frame.evaluate(() => {
+      const h = document.querySelector('.se-help-title');
+      const box = h && (h.closest('[class*="container__"]') || (h.parentElement && h.parentElement.parentElement));
+      if (box) box.style.display = 'none';
+    });
+    await sleep(500);
+  } catch { /* 도움말 없음 */ }
 }
 
 /**
@@ -213,6 +240,7 @@ export async function insertImage(page, frame, imagePath) {
  * 임시저장 (발행 아님 — 안전)
  */
 export async function saveDraft(frame) {
+  await dismissHelp(frame);
   const saveBtn = frame.locator('button:has-text("저장")').first();
   await saveBtn.click();
   await sleep(2500);
@@ -232,6 +260,7 @@ export async function saveDraft(frame) {
 export async function publish(page, frame, opts = {}) {
   const { tags = [], visibility = 'public', category, publishAt } = opts;
 
+  await dismissHelp(frame);
   // 1) 상단 발행 버튼 → 설정 레이어 열기
   await frame.locator('button[class*="publish_btn"]').first().click();
   await frame.locator('button[class*="confirm_btn"]').first().waitFor({ state: 'visible', timeout: 10000 });

@@ -49,6 +49,20 @@ export async function launchBrowser({ headless = false, account } = {}) {
     timezoneId: 'Asia/Seoul',
   });
 
+  // '로그인 상태 유지' 미체크 시 NID_SES/NID_AUT가 세션 쿠키라 창을 닫으면 사라진다.
+  // login.js가 저장해 둔 session-cookies.json에서 현재 없는 쿠키만 복원한다.
+  try {
+    const { readFileSync, existsSync } = await import('fs');
+    const f = join(dir, 'session-cookies.json');
+    if (existsSync(f)) {
+      const saved = JSON.parse(readFileSync(f, 'utf8'));
+      const have = new Set((await context.cookies()).map((c) => c.name + '@' + c.domain));
+      const now = Date.now() / 1000;
+      const add = saved.filter((c) => !have.has(c.name + '@' + c.domain) && (c.expires === -1 || c.expires > now));
+      if (add.length) await context.addCookies(add);
+    }
+  } catch (e) { console.warn('[browser] 세션 쿠키 복원 실패:', e.message); }
+
   // 자동화 탐지 지표 추가 은닉
   await context.addInitScript(() => {
     Object.defineProperty(navigator, 'webdriver', { get: () => undefined });
